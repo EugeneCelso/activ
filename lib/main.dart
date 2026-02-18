@@ -1,3 +1,4 @@
+import 'package:activity/errands.dart';
 import 'package:activity/homepage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:hive/hive.dart';
@@ -11,7 +12,7 @@ void main() async{
   final box = await Hive.openBox("database");
   //box.delete("username");
   print(box.get("username"));
-  
+
   runApp(const MyApp());
 }
 
@@ -34,7 +35,7 @@ class _MyAppState extends State<MyApp> {
         brightness: Brightness.dark
       ),
         debugShowCheckedModeBanner: false,
-        home: CupertinoPageScaffold(child: (box.get("username") != null) ? LoginPage() : SignupPage()));
+        home: CupertinoPageScaffold(child: (box.get("username") != null) ?  Homepage() : SignupPage()));
   }
 }
 
