@@ -68,22 +68,22 @@ class _ErrandsState extends State<Errands> {
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
       backgroundColor: const Color(0xFF000000),
-      navigationBar: CupertinoNavigationBar(
-        backgroundColor: const Color(0xFF000000),
-        border: null,
-        middle: const Text(
-          'Errands',
-          style: TextStyle(
-              color: CupertinoColors.white, fontWeight: FontWeight.w600),
+        navigationBar: CupertinoNavigationBar(
+          backgroundColor: const Color(0xFF000000),
+          border: null,
+          automaticallyImplyLeading: false,
+          middle: const Text(
+            'Errands',
+            style: TextStyle(
+                color: CupertinoColors.white, fontWeight: FontWeight.w600),
+          ),
+          trailing: todo.isEmpty
+              ? null
+              : Text(
+            '${todo.where((t) => t['isDone'] == true).length}/${todo.length}',
+            style: const TextStyle(color: Color(0xFF8E8E93), fontSize: 13),
+          ),
         ),
-        trailing: todo.isEmpty
-            ? null
-            : Text(
-          '${todo.where((t) => t['isDone'] == true).length}/${todo.length}',
-          style:
-          const TextStyle(color: Color(0xFF8E8E93), fontSize: 13),
-        ),
-      ),
       child: SafeArea(
         child: Stack(
           children: [
