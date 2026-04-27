@@ -137,7 +137,7 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 children: [
                   Text(
-                    box.get("appname", defaultValue: "TASKLY").toString().toUpperCase(),
+                    box.get("appname", defaultValue: "OPUS").toString().toUpperCase(),
                     style: const TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
